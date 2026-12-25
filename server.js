@@ -5,8 +5,12 @@ const cors = require("cors");
 
 const app = express();
 
+const allowedOrigin = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.replace(/\/+$/, "")
+    : "*";
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL
+    origin: allowedOrigin
 }));
 
 app.use(express.json());
