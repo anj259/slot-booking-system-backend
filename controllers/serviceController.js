@@ -15,7 +15,8 @@ const getServices = async (req, res) => {
 
     const { data, error } = await query;
     if (error) {
-      return res.status(400).json({ error: error.message });
+      console.error("Supabase getServices error:", error);
+      return res.status(400).json({ message: error.message, error: error.message });
     }
 
     return res.json(data);
