@@ -18,7 +18,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/services", require("./routes/serviceRoutes"));
-// app.use("/api/slots", require("./routes/slotRoutes"));
+app.use("/api/slots", require("./routes/slotRoutes"));
 // app.use("/api/bookings", require("./routes/bookingRoutes"));
 // app.use("/api/admin", require("./routes/adminRoutes"));
 
