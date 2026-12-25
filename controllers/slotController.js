@@ -21,7 +21,25 @@ const getSlots = async (req, res) => {
       return res.status(400).json({ message: error.message, error: error.message });
     }
 
-    return res.json(data);
+    const slotIds = (data || []).map((s) => s.id);
+    let bookedSet = new Set();
+
+    if (slotIds.length > 0) {
+      const { data: activeBookings } = await supabase
+        .from("bookings")
+        .select("slot_id")
+        .in("slot_id", slotIds)
+        .in("status", ["confirmed", "completed"]);
+
+      bookedSet = new Set((activeBookings || []).map((b) => b.slot_id));
+    }
+
+    const slotsWithStatus = (data || []).map((slot) => ({
+      ...slot,
+      is_booked: bookedSet.has(slot.id),
+    }));
+
+    return res.json(slotsWithStatus);
   } catch (err) {
     return res.status(500).json({ message: err.message, error: err.message });
   }
