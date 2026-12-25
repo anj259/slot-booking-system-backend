@@ -34,9 +34,9 @@ const getSlots = async (req, res) => {
       bookedSet = new Set((activeBookings || []).map((b) => b.slot_id));
     }
 
-    const slotsWithStatus = (data || []).map((slot) => ({
-      ...slot,
-      is_booked: bookedSet.has(slot.id),
+    const slotsWithStatus = (data || []).map((s) => ({
+      ...s,
+      is_booked: bookedSet.has(s.id),
     }));
 
     return res.json(slotsWithStatus);
